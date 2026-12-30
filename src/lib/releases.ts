@@ -38,14 +38,14 @@ export interface DualReleasesResponse {
 export const FALLBACK_RELEASES: DualReleasesResponse = {
   os: {
     app: "os",
-    tag: "v10.1",
-    version: "10.1",
-    title: "Kazevel OS v10.1",
+    tag: "v10.2",
+    version: "10.2",
+    title: "Kazevel OS v10.2",
     notes:
-      "Identidad unificada 3D en todos los íconos, 9 temas visuales incluyendo Modular Adaptive Glass, multiventana, barra Liquid Glass, historial de viajes y modo Valet.",
-    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v10.1",
-    sizeBytes: 30_400_000,
-    publishedAt: "2026-12-30T02:30:00Z",
+      "Compatible con radios Android, tablets y celulares (horizontal por defecto con opción adaptable vertical/horizontal), optimizado para Google Play Protect, 9 temas visuales y modo Valet.",
+    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v10.2",
+    sizeBytes: 30_385_000,
+    publishedAt: "2026-12-30T02:55:00Z",
     isPrerelease: false,
   },
   air: {

@@ -16,24 +16,74 @@ export function FeatureShowcase() {
 
   return (
     <>
-      {/* Unified Brand Identity Banner */}
-      <section className="py-16 px-4 sm:px-6">
+      {/* Multi-Device & In-Car Visual Gallery (clean photography, no pitch banner!) */}
+      <section className="py-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6 }}
-            className="rounded-3xl overflow-hidden border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
-          >
-            <Image
-              src="/brand/kazevel_identity_banner.png"
-              alt="Sistema de Identidad Unificado Kazevel OS y Kazevel Air"
-              width={1600}
-              height={740}
-              className="w-full h-auto block"
-            />
-          </motion.div>
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#00E5FF]">
+              Radio · Tablet · Celular
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-5xl font-extrabold text-white">
+              Listo para <span className="text-[#FF6B8A]">cualquier pantalla.</span>
+            </h2>
+            <p className="mt-3 text-slate-400">
+              Diseñado para radios Android y también compatible si usas una tablet o un
+              celular montado en el tablero. Abre en horizontal por defecto y puedes
+              activar modo adaptable (horizontal o vertical) desde Ajustes.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55 }}
+              className="rounded-3xl overflow-hidden border border-white/15 bg-[#060A12] shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+            >
+              <Image
+                src="/brand/scene_in_car_night.webp"
+                alt="Kazevel OS instalado en la consola central de un vehículo de noche"
+                width={1280}
+                height={720}
+                className="w-full h-auto block"
+              />
+              <div className="p-5">
+                <h3 className="font-extrabold text-white text-base">
+                  Experiencia nocturna de alto contraste
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  Interfaz limpia y legible de noche con cambio automático día/noche y
+                  controles grandes pensados para conducir.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="rounded-3xl overflow-hidden border border-white/15 bg-[#060A12] shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+            >
+              <Image
+                src="/brand/scene_multi_device.webp"
+                alt="Kazevel OS funcionando en tablet, radio Android y celular montado"
+                width={1280}
+                height={720}
+                className="w-full h-auto block"
+              />
+              <div className="p-5">
+                <h3 className="font-extrabold text-white text-base">
+                  Una app para tu radio, tablet o celular
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  Compatible con Google Play Protect en Android 14/15+. Por defecto abre
+                  en horizontal y puedes alternar a adaptable desde Ajustes.
+                </p>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 

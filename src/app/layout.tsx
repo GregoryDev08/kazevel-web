@@ -47,10 +47,10 @@ export const metadata: Metadata = {
     locale: "es_EC",
     images: [
       {
-        url: "/brand/kazevel_identity_banner.png",
-        width: 1600,
-        height: 740,
-        alt: "Sistema de Identidad Unificado Kazevel OS y Kazevel Air",
+        url: "/brand/scene_in_car_night.webp",
+        width: 1280,
+        height: 720,
+        alt: "Kazevel OS en la cabina del vehículo",
       },
     ],
   },
