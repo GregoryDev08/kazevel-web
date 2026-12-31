@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kazevel-web.vercel.app"),
+  metadataBase: new URL("https://kazevel.vercel.app"),
   title: "Kazevel OS & Kazevel Air · GreSoft Automotive",
   description:
     "Cabina deportiva digital para radios Android y app móvil compañera inalámbrica. Descargas gratuitas, 9 temas adaptables, navegación integrada, modo Valet y soporte oficial.",
