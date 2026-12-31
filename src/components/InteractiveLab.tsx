@@ -40,6 +40,8 @@ import {
 import { cn } from "@/lib/utils";
 
 type ThemeId =
+  | "sound_stage"
+  | "highway"
   | "classic"
   | "luxury"
   | "split"
@@ -61,12 +63,28 @@ interface RealThemeSpec {
 
 const REAL_THEMES: RealThemeSpec[] = [
   {
+    id: "sound_stage",
+    short: "Sound Stage",
+    name: "Sound Stage Pro 3D",
+    desc: "Captura real de Kazevel OS: edición tuning Open Show / SPL Carbon con perilla cromada, matriz VU y control real de amplificador externo.",
+    accent: "#00F0FF",
+    bg: "/brand/preview_sound_stage_open.webp",
+  },
+  {
+    id: "highway",
+    short: "Highway",
+    name: "Highway Motion",
+    desc: "Captura real: carretera animada según la velocidad GPS con tu auto elegido de Garaje Ecuador y modos EV Dark, Synthwave y Day Pearl.",
+    accent: "#EC4899",
+    bg: "/brand/preview_highway_civic.webp",
+  },
+  {
     id: "classic",
     short: "Clásico",
     name: "Kazevel OS (Clásico)",
-    desc: "Auto centrado con luces reales día/noche, minimapa arriba a la izquierda, reloj/clima, dock lateral de 5 colores, onda musical y velocímetro con ODO/TRIP.",
+    desc: "Captura real del radio: auto de Garaje Ecuador con color HSV y luces, minimapa, reloj/clima, dock lateral de 5 colores y velocímetro con ODO/TRIP.",
     accent: "#FF2A54",
-    bg: "/themes/fondo_corsa_noche.webp",
+    bg: "/brand/preview_classic_civic.webp",
   },
   {
     id: "luxury",
@@ -680,7 +698,7 @@ export function InteractiveLab() {
                 <div className="lg:col-span-7 space-y-5">
                   <div>
                     <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#5CEEFF]">
-                      Réplica fiel de Kazevel Air v1.0.1
+                      Kazevel Air v2.0 · Isla con luz + Botón radial
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-2">
                       Control inalámbrico real desde tu bolsillo
@@ -757,77 +775,44 @@ function RealThemeRenderer({
   portrait: boolean;
   modOrder: string[];
 }) {
-  if (themeId === "classic") {
+  if (themeId === "sound_stage") {
     return (
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 bg-[#050912]">
         <Image
-          src={nightMode ? "/themes/fondo_corsa_noche.webp" : "/themes/fondo_corsa_dia.webp"}
-          alt="Kazevel OS Clásico"
+          src={nightMode ? "/brand/preview_sound_stage_open.webp" : "/brand/preview_sound_stage_carbon.webp"}
+          alt="Sound Stage Pro Real"
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/25" />
-        {/* Real Liquid Glass Top Bar */}
-        <TopBarPill dark={nightMode} accent="#FF2A54" />
-        {/* Center Corsa sprite */}
-        <div className="absolute left-1/2 bottom-[14%] -translate-x-1/2 w-[48%] h-[50%] pointer-events-none">
-          <Image src="/themes/corsa_on.webp" alt="Vehículo" fill className="object-contain drop-shadow-[0_14px_26px_rgba(255,42,84,0.45)]" />
+        <div className="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/75 border border-[#00F0FF]/50 text-[10px] font-mono text-[#00F0FF]">
+          {nightMode ? "OPEN SHOW · REAL" : "SPL CARBON · REAL"}
         </div>
-        {/* Top-left Waze MiniMap */}
-        <div className="absolute top-[13%] left-[3%] w-[26%] h-[42%] rounded-2xl border border-[#38BDF8]/55 bg-[#08121E]/85 backdrop-blur-md p-2.5 flex flex-col justify-between">
-          <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#38BDF8]">
-            <Navigation className="w-3 h-3" /> Waze
-          </div>
-          <div className="flex-1 my-1.5 rounded-xl bg-[linear-gradient(135deg,#0B1A2A,#10253A)] relative overflow-hidden">
-            <div className="absolute left-1/3 bottom-0 w-1.5 h-3/4 bg-[#00E5FF] rotate-12 rounded-full shadow-[0_0_12px_#00E5FF]" />
-          </div>
-          <div className="text-[9px] font-mono text-slate-300">800 m · Av. Amazonas</div>
-        </div>
-        {/* Top-right Clock + Weather */}
-        <div className={cn("absolute top-[13%] right-[3%] w-[40%] rounded-2xl backdrop-blur-md border p-3 flex items-center justify-between", nightMode ? "bg-[#111827]/70 border-white/20 text-white" : "bg-white/75 border-slate-300 text-slate-900")}>
-          <div>
-            <div className="text-xl sm:text-3xl font-extrabold leading-none tabular-nums">19:04</div>
-            <div className="text-[8px] sm:text-[10px] opacity-75 mt-1">DOM 29 DIC · LATACUNGA</div>
-          </div>
-          <div className="text-right">
-            <div className="text-sm sm:text-base font-bold">15°C</div>
-            <div className="text-[8px] sm:text-[10px] opacity-75">Nublado</div>
-          </div>
-        </div>
-        {/* Right colorful 5-icon dock */}
-        <div className="absolute top-[40%] right-[3%] w-[40%] rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-1.5 grid grid-cols-5 gap-1">
-          {[
-            { bg: "#2ECC71", icon: Phone },
-            { bg: "#FFB020", icon: SlidersHorizontal },
-            { bg: "#FF6B2C", icon: Radio },
-            { bg: "#FF4D8D", icon: Music2 },
-            { bg: "#3AA7FF", icon: Bluetooth },
-          ].map((d, i) => (
-            <div key={i} className="aspect-square rounded-xl flex items-center justify-center text-white" style={{ background: d.bg }}>
-              <d.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-          ))}
-        </div>
-        {/* Bottom-left media player */}
-        <div className="absolute bottom-[4%] left-[3%] w-[47%] rounded-2xl bg-[#0D1321]/82 backdrop-blur-md border border-white/20 p-2.5 flex items-center justify-between gap-2 text-white">
-          <div className="min-w-0">
-            <div className="text-[10px] sm:text-xs font-bold truncate">Amanecer Nocturno</div>
-            <div className="text-[8px] sm:text-[9px] text-slate-400 truncate">Banda Urbana · 01:45</div>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <SkipBack className="w-3 h-3" />
-            <div className="w-6 h-6 rounded-full bg-gradient-to-r from-[#FF2A54] to-[#00E5FF] flex items-center justify-center">
-              <Pause className="w-3 h-3" />
-            </div>
-            <SkipForward className="w-3 h-3" />
-          </div>
-        </div>
-        {/* Bottom-right speedometer + fuel/ODO/TRIP */}
-        <div className="absolute bottom-[4%] right-[3%] w-[26%] rounded-2xl bg-[#090E1A]/85 backdrop-blur-md border border-[#FF2A54]/60 p-2 text-center text-white">
-          <div className="text-lg sm:text-2xl font-extrabold text-[#FF6B8A] tabular-nums leading-none">86</div>
-          <div className="text-[7px] sm:text-[9px] font-mono text-slate-400">km/h · 34.2 L</div>
-          <div className="text-[7px] sm:text-[8px] font-mono text-amber-400 mt-0.5">ODO 184,530 km</div>
-        </div>
+      </div>
+    );
+  }
+
+  if (themeId === "highway") {
+    return (
+      <div className="absolute inset-0 bg-[#050912]">
+        <Image
+          src="/brand/preview_highway_civic.webp"
+          alt="Highway Motion Real"
+          fill
+          className="object-cover"
+        />
+      </div>
+    );
+  }
+
+  if (themeId === "classic") {
+    return (
+      <div className="absolute inset-0 bg-[#050912]">
+        <Image
+          src="/brand/preview_classic_civic.webp"
+          alt="Kazevel OS Clásico Real"
+          fill
+          className="object-cover"
+        />
       </div>
     );
   }
@@ -879,33 +864,62 @@ function RealThemeRenderer({
 
   if (themeId === "split") {
     return (
-      <div className="absolute inset-0 bg-[#0B111A]">
-        <Image src="/themes/bg_split.webp" alt="Split-Drive Pro" fill className="object-cover opacity-80" />
+      <div className="absolute inset-0 bg-[#070D19]">
+        <Image src="/themes/bg_split.webp" alt="Split-Drive Pro" fill className="object-cover opacity-55" />
         <TopBarPill dark accent="#38BDF8" />
         <div className="absolute inset-3 top-12 flex gap-2.5">
-          {/* 70% Map Left */}
-          <div className="w-[68%] rounded-2xl bg-[#0D1626]/85 border border-[#1E293B] p-3 flex flex-col justify-between relative overflow-hidden">
-            <div className="text-[11px] font-bold text-[#38BDF8] inline-flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5" /> Split-Drive Pro · Mapa 70%
+          {/* 70% Map Left with rich street grid & route */}
+          <div className="w-[68%] rounded-2xl bg-[#0A1628]/92 border border-[#38BDF8]/35 p-3 flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute inset-0 opacity-25 bg-[linear-gradient(to_right,#38bdf840_1px,transparent_1px),linear-gradient(to_bottom,#38bdf840_1px,transparent_1px)] bg-[size:28px_28px]" />
+            <svg className="absolute inset-0 w-full h-full opacity-90" viewBox="0 0 300 180" preserveAspectRatio="none">
+              <path d="M20,165 L105,120 L145,130 L215,65 L285,35" fill="none" stroke="#00E5FF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="105" cy="120" r="6" fill="#10B981" stroke="#fff" strokeWidth="2" />
+              <circle cx="285" cy="35" r="5" fill="#FF2A54" stroke="#fff" strokeWidth="2" />
+            </svg>
+            <div className="relative z-10 flex items-center justify-between">
+              <div className="text-[11px] font-bold text-[#38BDF8] inline-flex items-center gap-1.5 bg-black/55 px-2.5 py-1 rounded-full border border-[#38BDF8]/30">
+                <Navigation className="w-3 h-3" /> Waze · Split 70/30
+              </div>
+              <div className="text-[10px] font-mono text-emerald-400 bg-black/55 px-2.5 py-1 rounded-full">
+                18 km · ETA 22 min
+              </div>
             </div>
-            <div className="absolute left-1/4 top-1/4 right-1/4 bottom-0 border-l-4 border-t-4 border-[#38BDF8]/80 rounded-tl-3xl" />
-            <div className="relative z-10 text-[10px] font-mono text-slate-300 bg-black/50 self-start px-2.5 py-1 rounded-lg">
-              Gira derecha en 450 m · ETA 22 min
+            <div className="relative z-10 text-[10px] font-mono text-white bg-black/70 border border-white/15 self-start px-3 py-1.5 rounded-xl">
+              ↱ Gira a la derecha en Av. Amazonas · 450 m
             </div>
           </div>
           {/* 30% Column Right */}
           <div className="flex-1 flex flex-col gap-2">
-            <div className="rounded-2xl bg-[#101826]/90 border border-[#1E293B] p-2.5 text-white">
-              <div className="text-xl font-extrabold text-[#38BDF8] tabular-nums">74 km/h</div>
-              <div className="text-[9px] text-slate-400">ODO 184,530 km · 34 L</div>
+            <div className="rounded-2xl bg-[#0E1726]/92 border border-[#38BDF8]/30 p-2.5 text-white">
+              <div className="flex items-baseline justify-between">
+                <span className="text-xl sm:text-2xl font-extrabold text-[#38BDF8] tabular-nums">74</span>
+                <span className="text-[10px] font-mono text-slate-400">km/h</span>
+              </div>
+              <div className="mt-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div className="h-full w-3/4 bg-gradient-to-r from-[#10B981] to-[#00E5FF]" />
+              </div>
+              <div className="text-[9px] text-slate-400 mt-1">ODO 184,530 km · 34.2 L</div>
             </div>
-            <div className="flex-1 rounded-2xl bg-[#101826]/90 border border-[#1E293B] p-2.5 flex flex-col justify-between text-white">
-              <div className="text-[10px] font-bold truncate">Amanecer Nocturno</div>
-              <div className="flex justify-center gap-3 text-[#38BDF8]">
+            <div className="flex-1 rounded-2xl bg-[#0E1726]/92 border border-white/15 p-2.5 flex flex-col justify-between text-white">
+              <div>
+                <div className="text-[9px] font-mono text-[#FF6B8A]">BLUETOOTH</div>
+                <div className="text-[11px] font-bold truncate">Amanecer Nocturno</div>
+                <div className="text-[9px] text-slate-400 truncate">Banda Urbana</div>
+              </div>
+              <div className="flex items-center justify-around py-1 text-[#38BDF8]">
                 <SkipBack className="w-3.5 h-3.5" />
-                <Pause className="w-3.5 h-3.5" />
+                <div className="w-7 h-7 rounded-full bg-[#38BDF8]/20 border border-[#38BDF8] flex items-center justify-center">
+                  <Pause className="w-3.5 h-3.5" />
+                </div>
                 <SkipForward className="w-3.5 h-3.5" />
               </div>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {[Phone, Radio, SlidersHorizontal].map((Ic, i) => (
+                <div key={i} className="rounded-xl bg-[#0E1726]/90 border border-white/10 py-2 flex items-center justify-center text-slate-200">
+                  <Ic className="w-3.5 h-3.5" />
+                </div>
+              ))}
             </div>
           </div>
         </div>

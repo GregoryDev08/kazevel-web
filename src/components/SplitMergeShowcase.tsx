@@ -23,17 +23,17 @@ export function SplitMergeShowcase() {
   // Phase 1 (0 -> 0.25): joined as one unified system
   // Phase 2 (0.25 -> 0.65): separated left & right revealing live wireless bridge
   // Phase 3 (0.65 -> 1.0): glide back together to complement each other
-  const osX = useTransform(scrollYProgress, [0, 0.22, 0.55, 0.88, 1], [0, -18, -145, -18, 0]);
-  const osRotate = useTransform(scrollYProgress, [0, 0.5, 1], [0, -5, 0]);
-  const airX = useTransform(scrollYProgress, [0, 0.22, 0.55, 0.88, 1], [0, 18, 145, 18, 0]);
-  const airRotate = useTransform(scrollYProgress, [0, 0.5, 1], [0, 5, 0]);
+  const osX = useTransform(scrollYProgress, [0, 0.2, 0.55, 0.85, 1], [0, -12, -88, -12, 0]);
+  const osRotate = useTransform(scrollYProgress, [0, 0.5, 1], [0, -3, 0]);
+  const airX = useTransform(scrollYProgress, [0, 0.2, 0.55, 0.85, 1], [0, 12, 88, 12, 0]);
+  const airRotate = useTransform(scrollYProgress, [0, 0.5, 1], [0, 3, 0]);
 
-  const bridgeOpacity = useTransform(scrollYProgress, [0.18, 0.42, 0.72, 0.92], [0, 1, 1, 0.15]);
-  const bridgeScale = useTransform(scrollYProgress, [0.18, 0.45, 0.85], [0.65, 1.05, 0.85]);
+  const bridgeOpacity = useTransform(scrollYProgress, [0.16, 0.35, 0.72, 0.9], [0, 1, 1, 0]);
+  const bridgeScale = useTransform(scrollYProgress, [0.16, 0.4, 0.85], [0.75, 1, 0.85]);
 
-  const labelJoinedOpacity = useTransform(scrollYProgress, [0, 0.2, 0.3], [1, 1, 0]);
-  const labelSplitOpacity = useTransform(scrollYProgress, [0.3, 0.45, 0.68, 0.78], [0, 1, 1, 0]);
-  const labelMergedOpacity = useTransform(scrollYProgress, [0.78, 0.92, 1], [0, 1, 1]);
+  const labelJoinedOpacity = useTransform(scrollYProgress, [0, 0.22, 0.28], [1, 1, 0]);
+  const labelSplitOpacity = useTransform(scrollYProgress, [0.28, 0.34, 0.68, 0.74], [0, 1, 1, 0]);
+  const labelMergedOpacity = useTransform(scrollYProgress, [0.74, 0.82, 1], [0, 1, 1]);
 
   const auraOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.45, 0.95, 0.65]);
 
@@ -133,10 +133,10 @@ export function SplitMergeShowcase() {
 
               <div className="rounded-2xl overflow-hidden border border-white/10 mb-4 bg-black">
                 <Image
-                  src="/brand/preview_real.jpg"
-                  alt="Vista real Kazevel OS"
-                  width={640}
-                  height={360}
+                  src="/brand/preview_sound_stage_open.webp"
+                  alt="Vista real Kazevel OS Sound Stage Pro"
+                  width={1024}
+                  height={600}
                   className="w-full h-auto block"
                 />
               </div>
@@ -144,11 +144,11 @@ export function SplitMergeShowcase() {
               <div className="grid grid-cols-2 gap-2.5 text-xs text-slate-200">
                 <div className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2">
                   <Gauge className="w-4 h-4 text-[#FF2A54] shrink-0" />
-                  9 temas modulares
+                  10 temas + Video/Waze
                 </div>
                 <div className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2">
                   <Shield className="w-4 h-4 text-[#FF2A54] shrink-0" />
-                  Modo Valet y PIN
+                  OBD-II Pro y Modo Robo
                 </div>
               </div>
             </motion.div>
@@ -174,29 +174,22 @@ export function SplitMergeShowcase() {
                 </div>
               </div>
 
-              {/* Stylized live phone preview */}
-              <div className="rounded-2xl border border-white/10 bg-[#050911] p-4 mb-4">
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3">
-                  <span>CONECTADO</span>
-                  <span className="inline-flex items-center gap-1.5 text-emerald-400">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    EN VIVO
-                  </span>
-                </div>
-                <div className="flex items-center justify-center py-4">
-                  <div className="w-24 h-24 rounded-full border-4 border-[#00E5FF]/30 border-t-[#00E5FF] border-r-[#FF2A54] flex flex-col items-center justify-center shadow-[0_0_24px_rgba(0,229,255,0.2)]">
-                    <span className="text-2xl font-extrabold text-white">24</span>
-                    <span className="text-[10px] font-mono text-slate-400">VOL</span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-2 mt-1">
-                  <div className="rounded-xl bg-white/5 py-2 text-center text-xs font-semibold text-slate-200">
-                    Notificaciones
-                  </div>
-                  <div className="rounded-xl bg-white/5 py-2 text-center text-xs font-semibold text-[#5CEEFF]">
-                    Estacionado
-                  </div>
-                </div>
+              {/* Real Kazevel Air v2.0 preview */}
+              <div className="rounded-2xl border border-white/10 bg-[#050911] p-3 mb-4 flex items-center justify-center gap-3">
+                <Image
+                  src="/brand/preview_air_audio_v2.webp"
+                  alt="Kazevel Air v2.0 Audio"
+                  width={150}
+                  height={266}
+                  className="rounded-xl border border-[#00E5FF]/30 w-[45%] h-auto object-cover"
+                />
+                <Image
+                  src="/brand/preview_air_auto_v2.webp"
+                  alt="Kazevel Air v2.0 Auto"
+                  width={150}
+                  height={266}
+                  className="rounded-xl border border-[#FF2A54]/30 w-[45%] h-auto object-cover"
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs text-slate-200">
