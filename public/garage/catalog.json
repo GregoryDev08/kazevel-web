@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30",
+  "region": "EC",
+  "cars": [
+    {
+      "id": "kazevel_default",
+      "name": "Kazevel Concept",
+      "brand": "Kazevel",
+      "category": "Sedán",
+      "tier": "free",
+      "ready": true,
+      "hasSeasonalPack": false,
+      "file": "asset:kazevel_default.webp"
+    },
+    {
+      "id": "chevrolet_sail",
+      "name": "Chevrolet Sail",
+      "brand": "Chevrolet",
+      "category": "Sedán",
+      "tier": "free",
+      "ready": true,
+      "hasSeasonalPack": false,
+      "file": "cars/chevrolet_sail.webp"
+    },
+    {
+      "id": "kia_picanto",
+      "name": "Kia Picanto",
+      "brand": "Kia",
+      "category": "Hatch",
+      "tier": "free",
+      "ready": true,
+      "hasSeasonalPack": false,
+      "file": "cars/kia_picanto.webp"
+    },
+    {
+      "id": "chevrolet_corsa",
+      "name": "Chevrolet Corsa Evolution",
+      "brand": "Chevrolet",
+      "category": "Sedán",
+      "tier": "pro",
+      "ready": true,
+      "hasSeasonalPack": true,
+      "file": "cars/chevrolet_corsa.webp"
+    },
+    {
+      "id": "toyota_hilux",
+      "name": "Toyota Hilux 4×4",
+      "brand": "Toyota",
+      "category": "4×4",
+      "tier": "pro",
+      "ready": true,
+      "hasSeasonalPack": false,
+      "file": "cars/toyota_hilux.webp"
+    },
+    {
+      "id": "chevrolet_aveo",
+      "name": "Chevrolet Aveo Family",
+      "brand": "Chevrolet",
+      "category": "Sedán",
+      "tier": "free",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/chevrolet_aveo.webp"
+    },
+    {
+      "id": "chevrolet_spark_gt",
+      "name": "Chevrolet Spark GT",
+      "brand": "Chevrolet",
+      "category": "Hatch",
+      "tier": "free",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/chevrolet_spark_gt.webp"
+    },
+    {
+      "id": "hyundai_grand_i10",
+      "name": "Hyundai Grand i10",
+      "brand": "Hyundai",
+      "category": "Hatch",
+      "tier": "free",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/hyundai_grand_i10.webp"
+    },
+    {
+      "id": "kia_rio",
+      "name": "Kia Rio / Soluto",
+      "brand": "Kia",
+      "category": "Sedán",
+      "tier": "pro",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/kia_rio.webp"
+    },
+    {
+      "id": "suzuki_swift",
+      "name": "Suzuki Swift Sport",
+      "brand": "Suzuki",
+      "category": "Hatch",
+      "tier": "pro",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/suzuki_swift.webp"
+    },
+    {
+      "id": "kia_sportage",
+      "name": "Kia Sportage",
+      "brand": "Kia",
+      "category": "SUV",
+      "tier": "pro",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/kia_sportage.webp"
+    },
+    {
+      "id": "hyundai_tucson",
+      "name": "Hyundai Tucson",
+      "brand": "Hyundai",
+      "category": "SUV",
+      "tier": "pro",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/hyundai_tucson.webp"
+    },
+    {
+      "id": "suzuki_grand_vitara",
+      "name": "Suzuki Grand Vitara SZ",
+      "brand": "Suzuki",
+      "category": "SUV",
+      "tier": "pro",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/suzuki_grand_vitara.webp"
+    },
+    {
+      "id": "chevrolet_dmax",
+      "name": "Chevrolet D-Max 4×4",
+      "brand": "Chevrolet",
+      "category": "4×4",
+      "tier": "pro",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/chevrolet_dmax.webp"
+    },
+    {
+      "id": "honda_civic",
+      "name": "Honda Civic Tuning",
+      "brand": "Honda",
+      "category": "Tuning",
+      "tier": "pro",
+      "ready": false,
+      "hasSeasonalPack": false,
+      "file": "cars/honda_civic.webp"
+    }
+  ]
+}
