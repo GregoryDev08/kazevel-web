@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   whatsappDisplay: "+593 99 977 3926",
   email: "gtipan393@gmail.com",
   githubReleasesRepo: "GregoryDev08/KazevelOS",
-  defaultOsDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.1",
-  defaultAirDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v1.0.2",
+  defaultOsDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.5",
+  defaultAirDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v2.0.0",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {
@@ -38,26 +38,26 @@ export interface DualReleasesResponse {
 export const FALLBACK_RELEASES: DualReleasesResponse = {
   os: {
     app: "os",
-    tag: "v11.1",
-    version: "11.1",
-    title: "Kazevel OS v11.1",
+    tag: "v11.5",
+    version: "11.5",
+    title: "Kazevel OS v11.5",
     notes:
-      "Probado en radio físico 8227L (API 27) y Samsung A54 (API 37): sincronización real AMP externo (`GPIO 24` + `external_amp_switch`), miniaturas en vivo de los 15 modelos de Garaje Ecuador, máscara de pintura HSV perfeccionada, centrado dinámico en Highway Motion, miniatura limpia Kazevel Concept y corrección de 'Not Provided'.",
-    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.1",
-    sizeBytes: 3_976_000,
-    publishedAt: "2026-12-31T16:40:00Z",
+      "Kazevel Navegador Pro (5 estilos, rutas alternativas, voz, reportes viales y mapas offline por país, ciudad o radio), Video local + Waze en Split-Drive y Modular, OBD-II Pro en vivo con alertas preventivas, cronómetro 0–100 / ¼M, combustible adaptativo, rastreo GPS con geocerca y Modo Robo, Mi Celular tipo smartphone real, filtro nocturno y Mi Garaje con foto propia.",
+    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.5",
+    sizeBytes: 4_033_692,
+    publishedAt: "2026-12-31T20:30:00Z",
     isPrerelease: false,
   },
   air: {
     app: "air",
-    tag: "air-v1.0.2",
-    version: "1.0.2",
-    title: "Kazevel Air v1.0.2",
+    tag: "air-v2.0.0",
+    version: "2.0.0",
+    title: "Kazevel Air v2.0.0",
     notes:
-      "Tarjeta Car Audio remota (AMP/EQ/LOUD), automatizaciones de alarma opcionales (aproximación, agitación, cooldown, Quick Settings Tile, biometría) y variantes Full/Safe.",
-    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v1.0.2",
-    sizeBytes: 11_817_352,
-    publishedAt: "2026-12-31T15:50:00Z",
+      "Barra flotante Isla con Luz + botón radial '+' personalizable, 4 pestañas enfocadas (Audio/Auto/Apps/Enlace), Mi Garaje con foto propia + 15 modelos, rendimiento real adaptativo con gráfica y reporte mensual, compartir rutas a Kazevel Map (Casa/Trabajo), alertas en segundo plano de encendido/geocerca, filtro nocturno Copiloto y widget MyCarWidget renovado.",
+    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v2.0.0",
+    sizeBytes: 12_000_000,
+    publishedAt: "2026-12-31T20:30:00Z",
     isPrerelease: false,
   },
   source: "fallback",

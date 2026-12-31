@@ -195,48 +195,54 @@ export const OS_FEATURES: EcosystemFeature[] = [
     tag: "Cloud",
   },
   {
-    title: "Navegación y Liquid Glass",
+    title: "Kazevel Navegador Pro + Video",
     description:
-      "Waze o Google Maps integrados junto a tus controles con barra superior dinámica y pantalla completa inmersiva.",
-    tag: "Multitarea",
+      "5 estilos (Auto, Noche, Día, Satélite y Vector), rutas alternativas, voz, reportes y mapas offline por país, ciudad o radio. Video + Waze en Split-Drive.",
+    tag: "Navegación",
   },
   {
-    title: "Viajes, Valet y Mantenimiento",
+    title: "OBD-II Pro y 0–100 / ¼M",
     description:
-      "Historial automático de recorridos, modo Valet por PIN y recordatorios de servicio por kilometraje.",
-    tag: "Pro",
+      "Lectura ELM327 en vivo (RPM, °C, voltaje, fallas DTC) con alertas preventivas y cronómetro deportivo integrado.",
+    tag: "Motor Pro",
+  },
+  {
+    title: "Rastreo, Geocerca y Modo Robo",
+    description:
+      "Alertas de encendido y movimiento desde tu radio con bloqueo remoto por PIN, filtro nocturno y brillo rápido.",
+    tag: "Seguridad",
   },
 ];
 
 export const AIR_FEATURES: EcosystemFeature[] = [
   {
-    title: "Control inalámbrico total",
+    title: "Kazevel Air v2.0 + Botón '+'",
     description:
-      "Dial táctil de volumen, pistas, fuentes de audio, sintonizador FM/AM y acceso a apps del radio.",
-    tag: "Control",
+      "Barra flotante estilo Isla con Luz y botón radial personalizable para volumen, fuentes, AMP y accesos rápidos.",
+    tag: "Diseño v2",
   },
   {
-    title: "Tarjeta Car Audio remota",
+    title: "Mi Garaje y Foto propia",
     description:
-      "Enciende o apaga el amplificador externo, abre el ecualizador y activa Loudness desde tu teléfono.",
-    tag: "Audio Pro",
+      "Muestra tu propio vehículo subiendo tu foto o cambia entre los 15 modelos del catálogo Ecuador sincronizado con el radio.",
+    tag: "Garaje",
   },
   {
-    title: "Auto estacionado y destinos",
+    title: "Rendimiento real adaptativo",
     description:
-      "Guarda automáticamente dónde quedó tu auto y envía ubicaciones desde Maps o Waze al radio.",
+      "Aprende automáticamente tu consumo en km/gal con cada tanqueada, grafica la tendencia y exporta reportes mensuales.",
+    tag: "Combustible",
+  },
+  {
+    title: "Auto estacionado y Compartir",
+    description:
+      "Guarda dónde quedó tu auto al desconectar Bluetooth y comparte rutas desde Maps, Waze o WhatsApp directo al radio.",
     tag: "GPS",
   },
   {
-    title: "Respaldo y datos en vivo",
+    title: "Widgets y Alertas en vivo",
     description:
-      "Resguarda la información de tu vehículo y actualiza odómetro o combustible desde el teléfono.",
-    tag: "Sincronización",
-  },
-  {
-    title: "Widgets y Quick Settings",
-    description:
-      "Consulta odómetro, gasolina y accesos rápidos desde la pantalla de inicio o la barra de tareas.",
+      "Widget renovado con autonomía, km/gal y botón Mapa; alertas de encendido, geocerca, OBD-II y Copiloto nocturno.",
     tag: "Acceso rápido",
   },
   {
