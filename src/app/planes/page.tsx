@@ -20,9 +20,9 @@ export default function PlanesPage() {
           Empieza gratis. <span className="text-[#00E5FF]">Sube a Pro cuando quieras.</span>
         </h1>
         <p className="mt-4 text-slate-400">
-          El APK base ahora pesa solo <strong>~4–5 MB</strong>. Disfruta lo esencial gratis y
-          desbloquea los temas 3D, el Garaje Ecuador completo y las variantes automáticas por
-          fecha con Kazevel Pro.
+          El APK base pesa solo <strong>~4–5 MB</strong>. Todos los modelos de Garaje Ecuador,
+          pintura real y luces dinámicas son <strong>gratis</strong>; desbloquea los temas 3D y
+          las variantes automáticas por fecha con Kazevel Pro.
         </p>
       </div>
 

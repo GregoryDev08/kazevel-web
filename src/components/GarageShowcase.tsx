@@ -74,8 +74,9 @@ export function GarageShowcase() {
           Garaje <span className="text-[#00E5FF]">Ecuador</span>
         </h2>
         <p className="mt-3 text-slate-400 text-sm sm:text-base">
-          El APK base pesa solo ~4–5 MB con el <strong>Kazevel Concept</strong> neutro. Descarga
-          el modelo de tu auto cuando quieras o sube tu propia foto.
+          El APK base pesa solo ~4–5 MB con el <strong>Kazevel Concept</strong> neutro. Todos los
+          modelos, 8 colores de pintura real y luces dinámicas son <strong>GRATIS</strong>; solo las
+          variantes automáticas por fecha requieren Kazevel Pro.
         </p>
       </div>
 

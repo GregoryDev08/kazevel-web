@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-30",
+  "version": 2,
+  "updatedAt": "2026-12-31",
   "region": "EC",
   "cars": [
     {
@@ -38,7 +38,7 @@
       "name": "Chevrolet Corsa Evolution",
       "brand": "Chevrolet",
       "category": "Sedán",
-      "tier": "pro",
+      "tier": "free",
       "ready": true,
       "hasSeasonalPack": true,
       "file": "cars/chevrolet_corsa.webp"
@@ -48,7 +48,7 @@
       "name": "Toyota Hilux 4×4",
       "brand": "Toyota",
       "category": "4×4",
-      "tier": "pro",
+      "tier": "free",
       "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/toyota_hilux.webp"
@@ -88,7 +88,7 @@
       "name": "Kia Rio / Soluto",
       "brand": "Kia",
       "category": "Sedán",
-      "tier": "pro",
+      "tier": "free",
       "ready": false,
       "hasSeasonalPack": false,
       "file": "cars/kia_rio.webp"
@@ -98,7 +98,7 @@
       "name": "Suzuki Swift Sport",
       "brand": "Suzuki",
       "category": "Hatch",
-      "tier": "pro",
+      "tier": "free",
       "ready": false,
       "hasSeasonalPack": false,
       "file": "cars/suzuki_swift.webp"
@@ -108,7 +108,7 @@
       "name": "Kia Sportage",
       "brand": "Kia",
       "category": "SUV",
-      "tier": "pro",
+      "tier": "free",
       "ready": false,
       "hasSeasonalPack": false,
       "file": "cars/kia_sportage.webp"
@@ -118,7 +118,7 @@
       "name": "Hyundai Tucson",
       "brand": "Hyundai",
       "category": "SUV",
-      "tier": "pro",
+      "tier": "free",
       "ready": false,
       "hasSeasonalPack": false,
       "file": "cars/hyundai_tucson.webp"
@@ -128,7 +128,7 @@
       "name": "Suzuki Grand Vitara SZ",
       "brand": "Suzuki",
       "category": "SUV",
-      "tier": "pro",
+      "tier": "free",
       "ready": false,
       "hasSeasonalPack": false,
       "file": "cars/suzuki_grand_vitara.webp"
@@ -138,7 +138,7 @@
       "name": "Chevrolet D-Max 4×4",
       "brand": "Chevrolet",
       "category": "4×4",
-      "tier": "pro",
+      "tier": "free",
       "ready": false,
       "hasSeasonalPack": false,
       "file": "cars/chevrolet_dmax.webp"
@@ -148,7 +148,7 @@
       "name": "Honda Civic Tuning",
       "brand": "Honda",
       "category": "Tuning",
-      "tier": "pro",
+      "tier": "free",
       "ready": false,
       "hasSeasonalPack": false,
       "file": "cars/honda_civic.webp"

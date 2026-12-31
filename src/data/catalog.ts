@@ -149,18 +149,18 @@ export const ECUADOR_GARAGE: GarageCar[] = [
   { id: "kazevel_default", name: "Kazevel Concept", brand: "Kazevel", category: "Sedán", tier: "free", ready: true, image: "/garage/cars/kazevel_default.webp" },
   { id: "chevrolet_sail", name: "Chevrolet Sail", brand: "Chevrolet", category: "Sedán", tier: "free", ready: true, image: "/garage/cars/chevrolet_sail.webp" },
   { id: "kia_picanto", name: "Kia Picanto", brand: "Kia", category: "Hatch", tier: "free", ready: true, image: "/garage/cars/kia_picanto.webp" },
-  { id: "chevrolet_corsa", name: "Chevrolet Corsa Evolution", brand: "Chevrolet", category: "Sedán", tier: "pro", ready: true, hasSeasonalPack: true, image: "/garage/cars/chevrolet_corsa.webp" },
-  { id: "toyota_hilux", name: "Toyota Hilux 4×4", brand: "Toyota", category: "4×4", tier: "pro", ready: true, image: "/garage/cars/toyota_hilux.webp" },
+  { id: "chevrolet_corsa", name: "Chevrolet Corsa Evolution", brand: "Chevrolet", category: "Sedán", tier: "free", ready: true, hasSeasonalPack: true, image: "/garage/cars/chevrolet_corsa.webp" },
+  { id: "toyota_hilux", name: "Toyota Hilux 4×4", brand: "Toyota", category: "4×4", tier: "free", ready: true, image: "/garage/cars/toyota_hilux.webp" },
   { id: "chevrolet_aveo", name: "Chevrolet Aveo Family", brand: "Chevrolet", category: "Sedán", tier: "free", ready: false },
   { id: "chevrolet_spark_gt", name: "Chevrolet Spark GT", brand: "Chevrolet", category: "Hatch", tier: "free", ready: false },
   { id: "hyundai_grand_i10", name: "Hyundai Grand i10", brand: "Hyundai", category: "Hatch", tier: "free", ready: false },
-  { id: "kia_rio", name: "Kia Rio / Soluto", brand: "Kia", category: "Sedán", tier: "pro", ready: false },
-  { id: "suzuki_swift", name: "Suzuki Swift Sport", brand: "Suzuki", category: "Hatch", tier: "pro", ready: false },
-  { id: "kia_sportage", name: "Kia Sportage", brand: "Kia", category: "SUV", tier: "pro", ready: false },
-  { id: "hyundai_tucson", name: "Hyundai Tucson", brand: "Hyundai", category: "SUV", tier: "pro", ready: false },
-  { id: "suzuki_grand_vitara", name: "Grand Vitara SZ", brand: "Suzuki", category: "SUV", tier: "pro", ready: false },
-  { id: "chevrolet_dmax", name: "Chevrolet D-Max 4×4", brand: "Chevrolet", category: "4×4", tier: "pro", ready: false },
-  { id: "honda_civic", name: "Honda Civic Tuning", brand: "Honda", category: "Tuning", tier: "pro", ready: false },
+  { id: "kia_rio", name: "Kia Rio / Soluto", brand: "Kia", category: "Sedán", tier: "free", ready: false },
+  { id: "suzuki_swift", name: "Suzuki Swift Sport", brand: "Suzuki", category: "Hatch", tier: "free", ready: false },
+  { id: "kia_sportage", name: "Kia Sportage", brand: "Kia", category: "SUV", tier: "free", ready: false },
+  { id: "hyundai_tucson", name: "Hyundai Tucson", brand: "Hyundai", category: "SUV", tier: "free", ready: false },
+  { id: "suzuki_grand_vitara", name: "Grand Vitara SZ", brand: "Suzuki", category: "SUV", tier: "free", ready: false },
+  { id: "chevrolet_dmax", name: "Chevrolet D-Max 4×4", brand: "Chevrolet", category: "4×4", tier: "free", ready: false },
+  { id: "honda_civic", name: "Honda Civic Tuning", brand: "Honda", category: "Tuning", tier: "free", ready: false },
 ];
 
 export interface EcosystemFeature {
@@ -189,9 +189,9 @@ export const OS_FEATURES: EcosystemFeature[] = [
     tag: "UX",
   },
   {
-    title: "Garaje Ecuador bajo demanda",
+    title: "Garaje Ecuador gratis y bajo demanda",
     description:
-      "Auto neutro de fábrica más catálogo descargable (~35 KB por auto) y packs de temporada opcionales en Kazevel Pro.",
+      "Todos los modelos (~35 KB c/u), 8 colores de pintura HSV y luces dinámicas gratis. Solo las variantes automáticas por fecha son Pro.",
     tag: "Cloud",
   },
   {
@@ -271,7 +271,7 @@ export const SERVICE_PLANS: ServicePlan[] = [
       "Todo lo esencial en un APK ultraligero de ~4–5 MB, listo para instalar hoy sin bloqueos ni anuncios.",
     features: [
       "4 temas base (Clásico, Split-Drive, Bento AMOLED y Luxury)",
-      "Auto neutro Kazevel Concept + 5 modelos base de Garaje Ecuador",
+      "TODOS los modelos de Garaje Ecuador + 8 colores de pintura HSV y luces reales",
       "2 estilos de velocímetro deslizables (Esfera y HUD Digital)",
       "Navegación integrada, Barra Liquid Glass y reloj con cronómetro",
       "Foto propia de tu vehículo y actualizaciones OTA incluidas",
@@ -290,9 +290,8 @@ export const SERVICE_PLANS: ServicePlan[] = [
     description:
       "La experiencia completa 3D, personalización total de tu vehículo y automatización inteligente.",
     features: [
-      "Los 10 temas completos (incluye Sound Stage Pro 3D, Highway Motion, Modular 2.0, Cyber, Overland y JDM)",
+      "Los 10 temas completos (incluye Sound Stage Pro 3D, Highway Motion con tu auto real, Modular 2.0, Cyber, Overland y JDM)",
       "Los 6 estilos de velocímetro deslizables (incluye Anillo Audio SPL)",
-      "Catálogo completo Garaje Ecuador (14+ modelos) + tinte de color",
       "Variantes automáticas por fecha (Navidad, Año Viejo, Carnaval, Halloween, San Valentín)",
       "Modo Valet por PIN, historial de viajes y Car Audio remoto desde Air",
       "Soporte prioritario y voz neural opcional descargable",
@@ -324,8 +323,9 @@ export const PLAN_COMPARISON = [
   { feature: "Temas incluidos", free: "4 temas base", pro: "10 temas (incluye Sound Stage 3D)" },
   { feature: "Centro de Control v3 con carrusel visual", free: "Incluido", pro: "Incluido" },
   { feature: "Estilos de velocímetro deslizables", free: "2 estilos", pro: "6 estilos (incluye SPL Ring)" },
-  { feature: "Garaje Ecuador bajo demanda", free: "Auto neutro + 5 modelos", pro: "Catálogo completo (14+ autos)" },
-  { feature: "Tinte de color en tiempo real", free: "—", pro: "Incluido" },
+  { feature: "Garaje Ecuador bajo demanda", free: "Todos los modelos GRATIS", pro: "Todos los modelos GRATIS" },
+  { feature: "Pintura automotriz HSV (8 colores)", free: "Incluido", pro: "Incluido" },
+  { feature: "Luces volumétricas dinámicas ON/OFF", free: "Incluido", pro: "Incluido" },
   { feature: "Variantes automáticas por fechas", free: "—", pro: "Incluido (Navidad, Año Viejo, etc.)" },
   { feature: "Foto propia PNG/JPG", free: "Incluido", pro: "Incluido" },
   { feature: "Modo Valet e historial de viajes", free: "—", pro: "Incluido" },
@@ -341,7 +341,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "¿Cuál es la diferencia entre Kazevel Free y Kazevel Pro?",
-    a: "Free incluye el launcher completo con 4 temas base, auto neutro, modelos gratuitos de Garaje Ecuador y controles esenciales. Pro desbloquea los 6 temas premium (como Sound Stage Pro 3D y Highway Motion), los 6 velocímetros, todo el Garaje Ecuador, variantes automáticas por fecha, Valet y Car Audio remoto.",
+    a: "Free incluye el launcher completo con 4 temas base, todos los modelos de Garaje Ecuador, 8 colores de pintura real, luces dinámicas y controles esenciales. Pro desbloquea los 6 temas premium (como Sound Stage Pro 3D y Highway Motion con tu auto real), los 6 velocímetros, variantes automáticas por fecha, Valet y Car Audio remoto.",
   },
   {
     q: "¿El auto que aparece en pantalla es descargable?",
