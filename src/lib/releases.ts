@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   whatsappDisplay: "+593 99 977 3926",
   email: "gtipan393@gmail.com",
   githubReleasesRepo: "GregoryDev08/KazevelOS",
-  defaultOsDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v10.0",
-  defaultAirDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v1.0.0",
+  defaultOsDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.0",
+  defaultAirDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v1.0.2",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {
@@ -38,26 +38,26 @@ export interface DualReleasesResponse {
 export const FALLBACK_RELEASES: DualReleasesResponse = {
   os: {
     app: "os",
-    tag: "v10.2",
-    version: "10.2",
-    title: "Kazevel OS v10.2",
+    tag: "v11.0",
+    version: "11.0",
+    title: "Kazevel OS v11.0",
     notes:
-      "Compatible con radios Android, tablets y celulares (horizontal por defecto con opción adaptable vertical/horizontal), optimizado para Google Play Protect, 9 temas visuales y modo Valet.",
-    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v10.2",
-    sizeBytes: 30_385_000,
-    publishedAt: "2026-12-30T02:55:00Z",
+      "APK ultraligero (~3.8 MB, voz neural opcional), Sound Stage Pro 1:1 3D (Open Show y SPL Carbon), Centro de Control v3 con carrusel visual, Garaje Ecuador completo (15 modelos, 8 colores HSV y luces volumétricas GRATIS; solo Temporadas ★ Pro), auto real en Highway Motion y separación Free vs. Pro.",
+    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.0",
+    sizeBytes: 3_976_350,
+    publishedAt: "2026-12-31T15:50:00Z",
     isPrerelease: false,
   },
   air: {
     app: "air",
-    tag: "air-v1.0.1",
-    version: "1.0.1",
-    title: "Kazevel Air v1.0.1",
+    tag: "air-v1.0.2",
+    version: "1.0.2",
+    title: "Kazevel Air v1.0.2",
     notes:
-      "Compilación Release firmada y optimizada para Google Play Protect (sin permisos invasivos de notificaciones, SMS ni llamadas), nuevo logo 3D unificado, control inalámbrico, estacionamiento automático, respaldo y widgets.",
-    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v1.0.1",
-    sizeBytes: 12_500_000,
-    publishedAt: "2026-12-30T02:30:00Z",
+      "Tarjeta Car Audio remota (AMP/EQ/LOUD), automatizaciones de alarma opcionales (aproximación, agitación, cooldown, Quick Settings Tile, biometría) y variantes Full/Safe.",
+    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v1.0.2",
+    sizeBytes: 11_817_352,
+    publishedAt: "2026-12-31T15:50:00Z",
     isPrerelease: false,
   },
   source: "fallback",
@@ -104,7 +104,11 @@ export async function fetchLatestKazevelReleases(): Promise<DualReleasesResponse
       if (rel.draft) continue;
       const tag = rel.tag_name || "";
       const isAir = /^air-v/i.test(tag);
-      const apk = rel.assets?.find((a) => a.name.toLowerCase().endsWith(".apk"));
+      const apks = (rel.assets || []).filter((a) => a.name.toLowerCase().endsWith(".apk"));
+      const apk =
+        apks.find((a) => a.name.toLowerCase().includes("full")) ||
+        apks.find((a) => !a.name.toLowerCase().includes("safe")) ||
+        apks[0];
 
       if (isAir && !foundAir) {
         airRel = {

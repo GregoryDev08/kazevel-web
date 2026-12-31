@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "updatedAt": "2026-12-31",
   "region": "EC",
   "cars": [
@@ -59,7 +59,7 @@
       "brand": "Chevrolet",
       "category": "Sedán",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/chevrolet_aveo.webp"
     },
@@ -69,7 +69,7 @@
       "brand": "Chevrolet",
       "category": "Hatch",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/chevrolet_spark_gt.webp"
     },
@@ -79,7 +79,7 @@
       "brand": "Hyundai",
       "category": "Hatch",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/hyundai_grand_i10.webp"
     },
@@ -89,7 +89,7 @@
       "brand": "Kia",
       "category": "Sedán",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/kia_rio.webp"
     },
@@ -99,7 +99,7 @@
       "brand": "Suzuki",
       "category": "Hatch",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/suzuki_swift.webp"
     },
@@ -109,7 +109,7 @@
       "brand": "Kia",
       "category": "SUV",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/kia_sportage.webp"
     },
@@ -119,7 +119,7 @@
       "brand": "Hyundai",
       "category": "SUV",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/hyundai_tucson.webp"
     },
@@ -129,7 +129,7 @@
       "brand": "Suzuki",
       "category": "SUV",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/suzuki_grand_vitara.webp"
     },
@@ -139,7 +139,7 @@
       "brand": "Chevrolet",
       "category": "4×4",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/chevrolet_dmax.webp"
     },
@@ -149,7 +149,7 @@
       "brand": "Honda",
       "category": "Tuning",
       "tier": "free",
-      "ready": false,
+      "ready": true,
       "hasSeasonalPack": false,
       "file": "cars/honda_civic.webp"
     }
