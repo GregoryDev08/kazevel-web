@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   whatsappDisplay: "+593 99 977 3926",
   email: "gtipan393@gmail.com",
   githubReleasesRepo: "GregoryDev08/KazevelOS",
-  defaultOsDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.0",
+  defaultOsDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.1",
   defaultAirDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v1.0.2",
 } as const;
 
@@ -38,14 +38,14 @@ export interface DualReleasesResponse {
 export const FALLBACK_RELEASES: DualReleasesResponse = {
   os: {
     app: "os",
-    tag: "v11.0",
-    version: "11.0",
-    title: "Kazevel OS v11.0",
+    tag: "v11.1",
+    version: "11.1",
+    title: "Kazevel OS v11.1",
     notes:
-      "APK ultraligero (~3.8 MB, voz neural opcional), Sound Stage Pro 1:1 3D (Open Show y SPL Carbon), Centro de Control v3 con carrusel visual, Garaje Ecuador completo (15 modelos, 8 colores HSV y luces volumétricas GRATIS; solo Temporadas ★ Pro), auto real en Highway Motion y separación Free vs. Pro.",
-    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.0",
-    sizeBytes: 3_976_350,
-    publishedAt: "2026-12-31T15:50:00Z",
+      "Probado en radio físico 8227L (API 27) y Samsung A54 (API 37): sincronización real AMP externo (`GPIO 24` + `external_amp_switch`), miniaturas en vivo de los 15 modelos de Garaje Ecuador, máscara de pintura HSV perfeccionada, centrado dinámico en Highway Motion, miniatura limpia Kazevel Concept y corrección de 'Not Provided'.",
+    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.1",
+    sizeBytes: 3_976_000,
+    publishedAt: "2026-12-31T16:40:00Z",
     isPrerelease: false,
   },
   air: {
