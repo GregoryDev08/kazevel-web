@@ -1,64 +1,22 @@
-<div align="center">
-  <img src="public/brand/kazevel_identity_banner.png" alt="Kazevel OS &amp; Kazevel Air" width="100%" />
-  <h1>kazevel-web</h1>
-  <p><strong>Portal oficial interactivo de Kazevel OS &amp; Kazevel Air</strong> · Desarrollado por GreSoft Automotive</p>
-</div>
+# Kazevel Web (`kazevel.vercel.app`)
 
----
+Portal comercial oficial de **Kazevel OS** y **Kazevel Air**, desarrollado por **GreSoft Automotive** con Next.js 15, React 19, TypeScript y Tailwind CSS v4.
 
-## Tecnologías
+## Características
+- Galería interactiva de los **17 temas independientes** con categorías y selector real **Oscuro / Claro** (`src/components/InteractiveLab.tsx`).
+- Imágenes WebP optimizadas de estudio y ecosistema multi-dispositivo (`public/images/`, con carga diferida y caché inmutable en `vercel.json`).
+- Catálogo interactivo de **Garaje Ecuador** (`src/components/GarageShowcase.tsx`).
+- Página de descargas dinámicas conectada a GitHub Releases (`src/lib/releases.ts` + `/api/releases`).
+- Comparativa clara de planes Gratis y Pro (`/planes`) y página de soporte (`/soporte`).
 
-- **Next.js 15** (App Router, TypeScript, ISR + Route Handlers)
-- **Tailwind CSS v4**
-- **Framer Motion** (animaciones vinculadas al scroll, secciones que se separan/juntan y mapa interactivo)
-- **Lucide React**
-- Listo para desplegar en **Vercel**
-
-## Estructura del proyecto
-
-```text
-kazevel-web/
-├── public/brand/              # Logos unificados, hero y banner oficial
-├── src/
-│   ├── app/
-│   │   ├── api/releases/      # API pública con caché (últimas versiones OS/Air)
-│   │   ├── descargas/         # Centro de descargas oficiales
-│   │   ├── planes/            # Edición libre, personalizaciones y convenios
-│   │   ├── soporte/           # Contacto oficial y formulario de soporte
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx           # Landing interactiva principal
-│   ├── components/            # Navbar, Footer, Hero, SplitMerge, ScrollMap, Lab
-│   ├── data/                  # Catálogo modular (temas, funciones, planes, FAQ)
-│   └── lib/                   # Utilidades y cliente de lanzamientos
-├── next.config.ts
-├── vercel.json
-└── package.json
-```
-
-## Ejecución local
+## Scripts locales
 
 ```bash
 npm install
-npm run dev
+npm run dev       # servidor local en desarrollo
+npm run build     # compilación de producción Next.js
+npm run lint      # verificación estática
 ```
 
-Abre `http://localhost:3000`.
-
-## Compilación de producción
-
-```bash
-npm run build
-npm start
-```
-
-## Variables de entorno opcionales
-
-Consulta `.env.example` para configurar límites extendidos de lectura o datos de contacto.
-
-## Escalabilidad preparada
-
-El proyecto está organizado para incorporar fácilmente en el futuro:
-- Tienda de packs visuales y complementos dentro de la app
-- Cuentas de usuario y licencias
-- Tickets y soporte directo desde **Kazevel OS** y **Kazevel Air**
+## Despliegue
+Los cambios integrados en la rama `main` de `GregoryDev08/kazevel-web` se despliegan automáticamente en producción mediante la integración GitHub ↔ Vercel hacia `kazevel.vercel.app`.
