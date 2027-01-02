@@ -20,7 +20,7 @@ export default async function DescargasPage() {
       logo: "/brand/kazevel_os_logo.png",
       subtitle: "Para tu radio Android del vehículo",
       accent: "#FF2A54",
-      accentText: "text-[#FF6B8A]",
+      accentText: "text-[#38BDF8]",
       btnClass: "bg-[#FF2A54] hover:bg-[#FF466B] text-white shadow-[0_0_28px_rgba(255,42,84,0.35)]",
       borderClass: "border-[#FF2A54]/45",
       icon: Radio,
@@ -42,7 +42,7 @@ export default async function DescargasPage() {
       reqs: [
         "Teléfono Android 7.0 o superior",
         "Bluetooth activado para vincular al radio",
-        "Alarma Bluetooth opcional (OFF por defecto)",
+        "Controles de alarma opcionales desde Ajustes",
       ],
     },
   ];
@@ -55,7 +55,7 @@ export default async function DescargasPage() {
           Descargas oficiales gratuitas
         </span>
         <h1 className="text-4xl sm:text-5xl font-extrabold text-white">
-          Instala <span className="text-[#FF6B8A]">Kazevel OS</span> &amp;{" "}
+          Instala <span className="text-[#38BDF8]">Kazevel OS</span> &amp;{" "}
           <span className="text-[#5CEEFF]">Kazevel Air</span>
         </h1>
         <p className="mt-4 text-slate-400">

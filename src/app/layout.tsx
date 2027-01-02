@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     locale: "es_EC",
     images: [
       {
-        url: "/brand/scene_in_car_night.webp",
+        url: "/images/in_car_night.webp",
         width: 1280,
         height: 720,
         alt: "Kazevel OS en la cabina del vehículo",

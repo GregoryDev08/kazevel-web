@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   whatsappDisplay: "+593 99 977 3926",
   email: "gtipan393@gmail.com",
   githubReleasesRepo: "GregoryDev08/KazevelOS",
-  defaultOsDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.5",
-  defaultAirDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v2.0.0",
+  defaultOsDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v12.0",
+  defaultAirDownloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v2.1.0",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {
@@ -38,26 +38,26 @@ export interface DualReleasesResponse {
 export const FALLBACK_RELEASES: DualReleasesResponse = {
   os: {
     app: "os",
-    tag: "v11.5",
-    version: "11.5",
-    title: "Kazevel OS v11.5",
+    tag: "v12.0",
+    version: "12.0",
+    title: "Kazevel OS v12.0",
     notes:
-      "Kazevel Navegador Pro (5 estilos, rutas alternativas, voz, reportes viales y mapas offline por país, ciudad o radio), Video local + Waze en Split-Drive y Modular, OBD-II Pro en vivo con alertas preventivas, cronómetro 0–100 / ¼M, combustible adaptativo, rastreo GPS con geocerca y Modo Robo, Mi Celular tipo smartphone real, filtro nocturno y Mi Garaje con foto propia.",
-    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v11.5",
-    sizeBytes: 4_033_692,
-    publishedAt: "2026-12-31T20:30:00Z",
+      "17 temas independientes con modo oscuro y claro, navegación táctica con sincronización desde Waze y Google Maps, Mi Celular personalizable, modo video automático en memoria interna y USB, y modo Racing con historial por vehículo.",
+    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/v12.0",
+    sizeBytes: 5_200_000,
+    publishedAt: "2027-01-01T00:00:00Z",
     isPrerelease: false,
   },
   air: {
     app: "air",
-    tag: "air-v2.0.0",
-    version: "2.0.0",
-    title: "Kazevel Air v2.0.0",
+    tag: "air-v2.1.0",
+    version: "2.1.0",
+    title: "Kazevel Air v2.1.0",
     notes:
-      "Barra flotante Isla con Luz + botón radial '+' personalizable, 4 pestañas enfocadas (Audio/Auto/Apps/Enlace), Mi Garaje con foto propia + 15 modelos, rendimiento real adaptativo con gráfica y reporte mensual, compartir rutas a Kazevel Map (Casa/Trabajo), alertas en segundo plano de encendido/geocerca, filtro nocturno Copiloto y widget MyCarWidget renovado.",
-    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v2.0.0",
+      "Centro de control ampliado para Mi Celular, lectura real de estado del teléfono, sincronización segura compatible con versiones recientes de Android y control de viajes y estacionamiento.",
+    downloadUrl: "https://github.com/GregoryDev08/KazevelOS/releases/tag/air-v2.1.0",
     sizeBytes: 12_000_000,
-    publishedAt: "2026-12-31T20:30:00Z",
+    publishedAt: "2027-01-01T00:00:00Z",
     isPrerelease: false,
   },
   source: "fallback",

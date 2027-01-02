@@ -1,364 +1,370 @@
-export interface CockpitTheme {
+export interface ThemeItem {
   id: string;
   name: string;
-  tagline: string;
+  category: string;
+  shortTag: string;
+  description: string;
+  darkImage: string;
+  lightImage: string;
   accent: string;
-  secondary: string;
-  bgDark: string;
-  bgLight: string;
-  cardBg: string;
-  style: "glass" | "hud" | "minimal" | "retro";
-  tier: "free" | "pro";
+  hasRacing?: boolean;
 }
 
-export const COCKPIT_THEMES: CockpitTheme[] = [
-  {
-    id: "sound_stage",
-    name: "Sound Stage Pro",
-    tagline: "Edición tuning 1:1 (Open Show y SPL Carbon) con perilla cromada, VU y AMP real",
-    accent: "#00F0FF",
-    secondary: "#FF007A",
-    bgDark: "linear-gradient(135deg, #060A14 0%, #10132A 55%, #090C14 100%)",
-    bgLight: "linear-gradient(135deg, #0B1120 0%, #1E293B 100%)",
-    cardBg: "rgba(12, 18, 34, 0.85)",
-    style: "hud",
-    tier: "pro",
-  },
-  {
-    id: "highway",
-    name: "Highway Motion",
-    tagline: "Carretera animada reactiva al GPS con EV Dark, Synthwave 80s y Day Pearl",
-    accent: "#EC4899",
-    secondary: "#00E5FF",
-    bgDark: "linear-gradient(135deg, #14061E 0%, #2A0A35 55%, #07192C 100%)",
-    bgLight: "linear-gradient(135deg, #FDF2F8 0%, #CFFAFE 100%)",
-    cardBg: "rgba(26, 10, 38, 0.8)",
-    style: "retro",
-    tier: "pro",
-  },
-  {
-    id: "modular",
-    name: "Modular Grid 2.0",
-    tagline: "4 diseños en 1 toque: Tesla Road, Bento Map, Clean Light y Car Audio",
-    accent: "#38BDF8",
-    secondary: "#FF2A54",
-    bgDark: "linear-gradient(135deg, #060A12 0%, #111827 55%, #1E0D19 100%)",
-    bgLight: "linear-gradient(135deg, #EEF2F7 0%, #E2E8F0 60%, #FCE7F3 100%)",
-    cardBg: "rgba(15, 23, 42, 0.72)",
-    style: "glass",
-    tier: "pro",
-  },
-  {
-    id: "jdm",
-    name: "JDM Midnight Street",
-    tagline: "Autopista nocturna japonesa con 3 relojes analógicos estilo Defi",
-    accent: "#FF2A54",
-    secondary: "#F59E0B",
-    bgDark: "linear-gradient(135deg, #05070B 0%, #160912 60%, #090D16 100%)",
-    bgLight: "linear-gradient(135deg, #F1F5F9 0%, #FEE2E2 100%)",
-    cardBg: "rgba(10, 12, 20, 0.85)",
-    style: "hud",
-    tier: "pro",
-  },
-  {
-    id: "cyber",
-    name: "Cyber-Motorsport HUD",
-    tagline: "Barra LED de velocidad GPS, hexágonos de telemetría e interruptores",
-    accent: "#00E5FF",
-    secondary: "#A855F7",
-    bgDark: "linear-gradient(135deg, #040914 0%, #071A2B 55%, #110B29 100%)",
-    bgLight: "linear-gradient(135deg, #ECFEFF 0%, #EDE9FE 100%)",
-    cardBg: "rgba(6, 18, 32, 0.78)",
-    style: "hud",
-    tier: "pro",
-  },
-  {
-    id: "overland",
-    name: "Overland Tactical 4×4",
-    tagline: "Aventura todoterreno con brújula, altitud, coordenadas y reserva",
-    accent: "#F59E0B",
-    secondary: "#84CC16",
-    bgDark: "linear-gradient(135deg, #080E0A 0%, #142218 65%, #1C1A12 100%)",
-    bgLight: "linear-gradient(135deg, #F0FDF4 0%, #FEF3C7 100%)",
-    cardBg: "rgba(12, 22, 15, 0.82)",
-    style: "hud",
-    tier: "pro",
-  },
-  {
-    id: "luxury",
-    name: "Luxury OEM Minimalist",
-    tagline: "Acabado claro perlado tipo Porsche / Mercedes con tarjetas Bento",
-    accent: "#0284C7",
-    secondary: "#E2E8F0",
-    bgDark: "linear-gradient(135deg, #0B0D12 0%, #1C1917 65%, #111827 100%)",
-    bgLight: "linear-gradient(135deg, #FAF8F5 0%, #EFEAE2 100%)",
-    cardBg: "rgba(24, 24, 27, 0.76)",
-    style: "minimal",
-    tier: "free",
-  },
-  {
-    id: "bento",
-    name: "Bento AMOLED",
-    tagline: "Negro puro con bordes luminosos esmeralda y azul para conducción nocturna",
-    accent: "#10B981",
-    secondary: "#00E5FF",
-    bgDark: "linear-gradient(180deg, #000000 0%, #05090E 100%)",
-    bgLight: "linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%)",
-    cardBg: "rgba(12, 16, 23, 0.92)",
-    style: "minimal",
-    tier: "free",
-  },
-  {
-    id: "split",
-    name: "Split-Drive Pro 70/30",
-    tagline: "Mapa protagonista junto a telemetría, música y accesos rápidos",
-    accent: "#38BDF8",
-    secondary: "#10B981",
-    bgDark: "linear-gradient(135deg, #050A14 0%, #0F172A 100%)",
-    bgLight: "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%)",
-    cardBg: "rgba(15, 23, 42, 0.8)",
-    style: "minimal",
-    tier: "free",
-  },
-  {
-    id: "classic",
-    name: "Kazevel OS Clásico",
-    tagline: "Diseño icónico con minimapa, onda musical y tu vehículo protagonista",
-    accent: "#FF2A54",
-    secondary: "#F472B6",
-    bgDark: "linear-gradient(135deg, #070B14 0%, #1B1024 60%, #0A0F1A 100%)",
-    bgLight: "linear-gradient(135deg, #FFF1F2 0%, #F1F5F9 100%)",
-    cardBg: "rgba(17, 16, 28, 0.82)",
-    style: "glass",
-    tier: "free",
-  },
-];
+export interface FeatureItem {
+  title: string;
+  desc: string;
+  badge?: string;
+}
 
 export interface GarageCar {
   id: string;
   name: string;
   brand: string;
   category: "Sedán" | "Hatch" | "SUV" | "4×4" | "Tuning";
-  tier: "free" | "pro";
-  ready: boolean;
-  hasSeasonalPack?: boolean;
-  image?: string;
+  image: string;
 }
-
-export const ECUADOR_GARAGE: GarageCar[] = [
-  { id: "kazevel_default", name: "Kazevel Concept", brand: "Kazevel", category: "Sedán", tier: "free", ready: true, image: "/garage/cars/kazevel_default.webp" },
-  { id: "chevrolet_sail", name: "Chevrolet Sail", brand: "Chevrolet", category: "Sedán", tier: "free", ready: true, image: "/garage/cars/chevrolet_sail.webp" },
-  { id: "kia_picanto", name: "Kia Picanto", brand: "Kia", category: "Hatch", tier: "free", ready: true, image: "/garage/cars/kia_picanto.webp" },
-  { id: "chevrolet_corsa", name: "Chevrolet Corsa Evolution", brand: "Chevrolet", category: "Sedán", tier: "free", ready: true, hasSeasonalPack: true, image: "/garage/cars/chevrolet_corsa.webp" },
-  { id: "toyota_hilux", name: "Toyota Hilux 4×4", brand: "Toyota", category: "4×4", tier: "free", ready: true, image: "/garage/cars/toyota_hilux.webp" },
-  { id: "chevrolet_aveo", name: "Chevrolet Aveo Family", brand: "Chevrolet", category: "Sedán", tier: "free", ready: true, image: "/garage/cars/chevrolet_aveo.webp" },
-  { id: "chevrolet_spark_gt", name: "Chevrolet Spark GT", brand: "Chevrolet", category: "Hatch", tier: "free", ready: true, image: "/garage/cars/chevrolet_spark_gt.webp" },
-  { id: "hyundai_grand_i10", name: "Hyundai Grand i10", brand: "Hyundai", category: "Hatch", tier: "free", ready: true, image: "/garage/cars/hyundai_grand_i10.webp" },
-  { id: "kia_rio", name: "Kia Rio / Soluto", brand: "Kia", category: "Sedán", tier: "free", ready: true, image: "/garage/cars/kia_rio.webp" },
-  { id: "suzuki_swift", name: "Suzuki Swift Sport", brand: "Suzuki", category: "Hatch", tier: "free", ready: true, image: "/garage/cars/suzuki_swift.webp" },
-  { id: "kia_sportage", name: "Kia Sportage", brand: "Kia", category: "SUV", tier: "free", ready: true, image: "/garage/cars/kia_sportage.webp" },
-  { id: "hyundai_tucson", name: "Hyundai Tucson", brand: "Hyundai", category: "SUV", tier: "free", ready: true, image: "/garage/cars/hyundai_tucson.webp" },
-  { id: "suzuki_grand_vitara", name: "Grand Vitara SZ", brand: "Suzuki", category: "SUV", tier: "free", ready: true, image: "/garage/cars/suzuki_grand_vitara.webp" },
-  { id: "chevrolet_dmax", name: "Chevrolet D-Max 4×4", brand: "Chevrolet", category: "4×4", tier: "free", ready: true, image: "/garage/cars/chevrolet_dmax.webp" },
-  { id: "honda_civic", name: "Honda Civic Tuning", brand: "Honda", category: "Tuning", tier: "free", ready: true, image: "/garage/cars/honda_civic.webp" },
-];
-
-export interface EcosystemFeature {
-  title: string;
-  description: string;
-  tag: string;
-}
-
-export const OS_FEATURES: EcosystemFeature[] = [
-  {
-    title: "APK ultraligero (~4–5 MB)",
-    description:
-      "Motor de voz neural opcional fuera del APK base: instalación instantánea en cualquier radio, tablet o celular.",
-    tag: "Ultraligero",
-  },
-  {
-    title: "10 temas y Sound Stage Pro 1:1",
-    description:
-      "Chasis 3D reales en Open Show (Cyan/Magenta) y SPL Carbon (Red/Lime) con perilla cromada, VU y AMP real.",
-    tag: "Diseño 3D",
-  },
-  {
-    title: "Centro de Control v3",
-    description:
-      "Carrusel visual deslizable con miniaturas reales (cero muros de texto), cabecera rápida y slider de velocímetro.",
-    tag: "UX",
-  },
-  {
-    title: "Garaje Ecuador gratis y bajo demanda",
-    description:
-      "Todos los modelos (~35 KB c/u), 8 colores de pintura HSV y luces dinámicas gratis. Solo las variantes automáticas por fecha son Pro.",
-    tag: "Cloud",
-  },
-  {
-    title: "Kazevel Navegador Pro + Video",
-    description:
-      "5 estilos (Auto, Noche, Día, Satélite y Vector), rutas alternativas, voz, reportes y mapas offline por país, ciudad o radio. Video + Waze en Split-Drive.",
-    tag: "Navegación",
-  },
-  {
-    title: "OBD-II Pro y 0–100 / ¼M",
-    description:
-      "Lectura ELM327 en vivo (RPM, °C, voltaje, fallas DTC) con alertas preventivas y cronómetro deportivo integrado.",
-    tag: "Motor Pro",
-  },
-  {
-    title: "Rastreo, Geocerca y Modo Robo",
-    description:
-      "Alertas de encendido y movimiento desde tu radio con bloqueo remoto por PIN, filtro nocturno y brillo rápido.",
-    tag: "Seguridad",
-  },
-];
-
-export const AIR_FEATURES: EcosystemFeature[] = [
-  {
-    title: "Kazevel Air v2.0 + Botón '+'",
-    description:
-      "Barra flotante estilo Isla con Luz y botón radial personalizable para volumen, fuentes, AMP y accesos rápidos.",
-    tag: "Diseño v2",
-  },
-  {
-    title: "Mi Garaje y Foto propia",
-    description:
-      "Muestra tu propio vehículo subiendo tu foto o cambia entre los 15 modelos del catálogo Ecuador sincronizado con el radio.",
-    tag: "Garaje",
-  },
-  {
-    title: "Rendimiento real adaptativo",
-    description:
-      "Aprende automáticamente tu consumo en km/gal con cada tanqueada, grafica la tendencia y exporta reportes mensuales.",
-    tag: "Combustible",
-  },
-  {
-    title: "Auto estacionado y Compartir",
-    description:
-      "Guarda dónde quedó tu auto al desconectar Bluetooth y comparte rutas desde Maps, Waze o WhatsApp directo al radio.",
-    tag: "GPS",
-  },
-  {
-    title: "Widgets y Alertas en vivo",
-    description:
-      "Widget renovado con autonomía, km/gal y botón Mapa; alertas de encendido, geocerca, OBD-II y Copiloto nocturno.",
-    tag: "Acceso rápido",
-  },
-  {
-    title: "Alarma opcional (OFF de fábrica)",
-    description:
-      "Habilita apertura, cierre, maletero, proximidad y silencio solo si tu auto cuenta con módulo compatible.",
-    tag: "Opcional",
-  },
-];
 
 export interface ServicePlan {
   id: string;
   name: string;
-  price: string;
-  period: string;
-  accent: "cyan" | "crimson" | "neutral";
-  featured?: boolean;
+  badge?: string;
+  priceLabel: string;
+  billing: string;
   description: string;
   features: string[];
+  highlighted?: boolean;
   ctaLabel: string;
-  whatsappMessage: string;
+  ctaHref: string;
 }
 
-export const SERVICE_PLANS: ServicePlan[] = [
+export const THEME_CATEGORIES = [
+  "Todos",
+  "Principal",
+  "Elegancia y Conducción",
+  "Deportivos y HUD",
+  "Car Audio",
+  "Carretera en Movimiento",
+  "Todoterreno y Minimal",
+] as const;
+
+export const THEMES_CATALOG: ThemeItem[] = [
   {
-    id: "free",
-    name: "Kazevel Free",
-    price: "Gratis",
-    period: "Para siempre",
-    accent: "cyan",
-    description:
-      "Todo lo esencial en un APK ultraligero de ~4–5 MB, listo para instalar hoy sin bloqueos ni anuncios.",
-    features: [
-      "4 temas base (Clásico, Split-Drive, Bento AMOLED y Luxury)",
-      "TODOS los modelos de Garaje Ecuador + 8 colores de pintura HSV y luces reales",
-      "2 estilos de velocímetro deslizables (Esfera y HUD Digital)",
-      "Navegación integrada, Barra Liquid Glass y reloj con cronómetro",
-      "Foto propia de tu vehículo y actualizaciones OTA incluidas",
-      "Kazevel Air básico (volumen, pistas, radio y estacionamiento)",
-    ],
-    ctaLabel: "Descargar gratis",
-    whatsappMessage: "Hola GreSoft Automotive, quiero descargar Kazevel OS Free.",
+    id: "gresoft_classic",
+    name: "Kazevel OS",
+    category: "Principal",
+    shortTag: "Insignia",
+    description: "Tablero principal con fondo panorámico limpio, mapa en vivo, clima, vehículo configurable y velocímetro adaptable.",
+    darkImage: "/images/theme_gresoft_classic_dark.webp",
+    lightImage: "/images/theme_gresoft_classic_light.webp",
+    accent: "#38BDF8",
+    hasRacing: true,
   },
   {
-    id: "pro",
-    name: "Kazevel Pro",
-    price: "Premium",
-    period: "Activación por licencia",
-    accent: "crimson",
-    featured: true,
-    description:
-      "La experiencia completa 3D, personalización total de tu vehículo y automatización inteligente.",
-    features: [
-      "Los 10 temas completos (incluye Sound Stage Pro 3D, Highway Motion con tu auto real, Modular 2.0, Cyber, Overland y JDM)",
-      "Los 6 estilos de velocímetro deslizables (incluye Anillo Audio SPL)",
-      "Variantes automáticas por fecha (Navidad, Año Viejo, Carnaval, Halloween, San Valentín)",
-      "Modo Valet por PIN, historial de viajes y Car Audio remoto desde Air",
-      "Soporte prioritario y voz neural opcional descargable",
-    ],
-    ctaLabel: "Activar Kazevel Pro",
-    whatsappMessage: "Hola GreSoft Automotive, quiero activar una licencia de Kazevel Pro para mi vehículo.",
+    id: "luxury_oem_minimalist",
+    name: "Luxury OEM Minimalist",
+    category: "Elegancia y Conducción",
+    shortTag: "Salón",
+    description: "Estética automotriz de galería con navegación integrada, estado del vehículo y reproducción limpia en día y noche.",
+    darkImage: "/images/theme_luxury_oem_minimalist_dark.webp",
+    lightImage: "/images/theme_luxury_oem_minimalist_light.webp",
+    accent: "#0EA5E9",
   },
   {
-    id: "installer",
-    name: "Talleres y Flotas",
-    price: "Convenio",
-    period: "Por volumen",
-    accent: "neutral",
-    description:
-      "Ideal para instaladores de car audio, concesionarios o flotas que buscan una cabina diferenciadora.",
-    features: [
-      "Licencias Kazevel Pro por volumen para tus clientes",
-      "Pack exclusivo con el logo y foto de cada vehículo",
-      "Soporte técnico prioritario en Ecuador y LATAM",
-      "Asesoría en compatibilidad de radios y amplificadores",
-    ],
-    ctaLabel: "Hablar con ventas",
-    whatsappMessage: "Hola GreSoft Automotive, me interesa el convenio de Kazevel OS para taller / flota.",
+    id: "split_drive_pro",
+    name: "Split Drive 70/30",
+    category: "Elegancia y Conducción",
+    shortTag: "Navegación",
+    description: "Mapa táctico amplio a la izquierda acompañado de velocidad, audio reactivo y acceso rápido al video local.",
+    darkImage: "/images/theme_split_drive_pro_dark.webp",
+    lightImage: "/images/theme_split_drive_pro_light.webp",
+    accent: "#38BDF8",
+  },
+  {
+    id: "cyber_motorsport_hud",
+    name: "Cyber Motorsport HUD",
+    category: "Deportivos y HUD",
+    shortTag: "Competición",
+    description: "Cabina de alto contraste con barra luminosa de velocidad, telemetría del vehículo y cronómetro deportivo.",
+    darkImage: "/images/theme_cyber_motorsport_hud_dark.webp",
+    lightImage: "/images/theme_cyber_motorsport_hud_light.webp",
+    accent: "#00E5FF",
+    hasRacing: true,
+  },
+  {
+    id: "bento_amoled_pure_black",
+    name: "Bento AMOLED Pure Black",
+    category: "Todoterreno y Minimal",
+    shortTag: "Alto Contraste",
+    description: "Negro puro para conducción nocturna descansada y modo claro cerámico para el día.",
+    darkImage: "/images/theme_bento_amoled_pure_black_dark.webp",
+    lightImage: "/images/theme_bento_amoled_pure_black_light.webp",
+    accent: "#10B981",
+  },
+  {
+    id: "overland_tactical_4x4",
+    name: "Overland Tactical 4x4",
+    category: "Todoterreno y Minimal",
+    shortTag: "Expedición",
+    description: "Brújula, altitud, odometría y mapa en vivo con acabados tácticos inspirados en rutas de montaña.",
+    darkImage: "/images/theme_overland_tactical_4x4_dark.webp",
+    lightImage: "/images/theme_overland_tactical_4x4_light.webp",
+    accent: "#F97316",
+  },
+  {
+    id: "jdm_midnight_street",
+    name: "JDM Midnight Street",
+    category: "Deportivos y HUD",
+    shortTag: "Nocturno",
+    description: "Carretera de montaña al anochecer, instrumentos analógicos clásicos y acceso inmediato al modo Racing.",
+    darkImage: "/images/theme_jdm_midnight_street_dark.webp",
+    lightImage: "/images/theme_jdm_midnight_street_light.webp",
+    accent: "#EF4444",
+    hasRacing: true,
+  },
+  {
+    id: "bento_map",
+    name: "Bento Map",
+    category: "Elegancia y Conducción",
+    shortTag: "Modular",
+    description: "Tres módulos equilibrados con reproductor reactivo, mapa en vivo, modo video y lectura del vehículo.",
+    darkImage: "/images/theme_bento_map_dark.webp",
+    lightImage: "/images/theme_bento_map_light.webp",
+    accent: "#38BDF8",
+  },
+  {
+    id: "tesla_road",
+    name: "Tesla Road",
+    category: "Carretera en Movimiento",
+    shortTag: "Carril en Vivo",
+    description: "Carril vertical infinito sincronizado con la velocidad real, vista del vehículo y control multimedia limpio.",
+    darkImage: "/images/theme_tesla_road_dark.webp",
+    lightImage: "/images/theme_tesla_road_light.webp",
+    accent: "#22D3EE",
+    hasRacing: true,
+  },
+  {
+    id: "clean_light",
+    name: "Clean Light",
+    category: "Elegancia y Conducción",
+    shortTag: "Sereno",
+    description: "Superficies mate limpias sobre paisaje natural diurno y nocturno con mapa nativo y reproductor.",
+    darkImage: "/images/theme_clean_light_dark.webp",
+    lightImage: "/images/theme_clean_light_light.webp",
+    accent: "#0EA5E9",
+  },
+  {
+    id: "car_audio",
+    name: "Car Audio",
+    category: "Car Audio",
+    shortTag: "Sonido",
+    description: "Consola orientada a sonido automotriz con analizador en tiempo real, control de potencia y acceso rápido a ecualización.",
+    darkImage: "/images/theme_car_audio_dark.webp",
+    lightImage: "/images/theme_car_audio_light.webp",
+    accent: "#06B6D4",
+    hasRacing: true,
+  },
+  {
+    id: "sound_stage_pro",
+    name: "Sound Stage Pro",
+    category: "Car Audio",
+    shortTag: "Estudio",
+    description: "Diseño en aluminio anodizado pensado para sistemas de audio avanzados con respuesta visual inmediata.",
+    darkImage: "/images/theme_sound_stage_pro_dark.webp",
+    lightImage: "/images/theme_sound_stage_pro_light.webp",
+    accent: "#10B981",
+    hasRacing: true,
+  },
+  {
+    id: "open_show",
+    name: "Open Show",
+    category: "Car Audio",
+    shortTag: "Exhibición",
+    description: "Estética de escenario exterior en tonos cian y cobalto con interruptor de potencia y controles directos.",
+    darkImage: "/images/theme_open_show_dark.webp",
+    lightImage: "/images/theme_open_show_light.webp",
+    accent: "#00E5FF",
+    hasRacing: true,
+  },
+  {
+    id: "spl_carbon",
+    name: "SPL Carbon",
+    category: "Car Audio",
+    shortTag: "Carbono",
+    description: "Fibra de carbono y metal mecanizado con velocímetro en cono subwoofer, perilla táctil y salida remota.",
+    darkImage: "/images/theme_spl_carbon_dark.webp",
+    lightImage: "/images/theme_spl_carbon_light.webp",
+    accent: "#EF4444",
+    hasRacing: true,
+  },
+  {
+    id: "highway_ev_dark",
+    name: "Highway Motion — EV Dark",
+    category: "Carretera en Movimiento",
+    shortTag: "Eléctrico",
+    description: "Autopista nocturna infinita sincronizada con tu velocidad, frenos reactivos y minimapa en tiempo real.",
+    darkImage: "/images/theme_highway_ev_dark_dark.webp",
+    lightImage: "/images/theme_highway_ev_dark_light.webp",
+    accent: "#38BDF8",
+    hasRacing: true,
+  },
+  {
+    id: "highway_synthwave_80s",
+    name: "Highway Motion — Synthwave 80s",
+    category: "Carretera en Movimiento",
+    shortTag: "Retro",
+    description: "Horizonte retro-futurista en ámbar, índigo y cian con carretera en perspectiva y minimapa en vivo.",
+    darkImage: "/images/theme_highway_synthwave_80s_dark.webp",
+    lightImage: "/images/theme_highway_synthwave_80s_light.webp",
+    accent: "#F59E0B",
+    hasRacing: true,
+  },
+  {
+    id: "highway_day_pearl",
+    name: "Highway Motion — Day Pearl",
+    category: "Carretera en Movimiento",
+    shortTag: "Diurno",
+    description: "Colinas verdes luminosas y paneles perla con autopista en movimiento y mapa integrado.",
+    darkImage: "/images/theme_highway_day_pearl_dark.webp",
+    lightImage: "/images/theme_highway_day_pearl_light.webp",
+    accent: "#0EA5E9",
   },
 ];
 
-export const PLAN_COMPARISON = [
-  { feature: "Peso del APK base (voz neural opcional)", free: "~4–5 MB", pro: "~4–5 MB" },
-  { feature: "Temas incluidos", free: "4 temas base", pro: "10 temas (incluye Sound Stage 3D)" },
-  { feature: "Centro de Control v3 con carrusel visual", free: "Incluido", pro: "Incluido" },
-  { feature: "Estilos de velocímetro deslizables", free: "2 estilos", pro: "6 estilos (incluye SPL Ring)" },
-  { feature: "Garaje Ecuador bajo demanda", free: "Todos los modelos GRATIS", pro: "Todos los modelos GRATIS" },
-  { feature: "Pintura automotriz HSV (8 colores)", free: "Incluido", pro: "Incluido" },
-  { feature: "Luces volumétricas dinámicas ON/OFF", free: "Incluido", pro: "Incluido" },
-  { feature: "Variantes automáticas por fechas", free: "—", pro: "Incluido (Navidad, Año Viejo, etc.)" },
-  { feature: "Foto propia PNG/JPG", free: "Incluido", pro: "Incluido" },
-  { feature: "Modo Valet e historial de viajes", free: "—", pro: "Incluido" },
-  { feature: "Car Audio remoto (AMP / EQ / LOUD)", free: "—", pro: "Incluido" },
-  { feature: "Voz del sistema Android", free: "Incluido", pro: "Incluido + voz neural opcional" },
-  { feature: "Alarma Bluetooth opcional", free: "Opcional", pro: "Opcional + automatizaciones" },
+export const OS_FEATURES: FeatureItem[] = [
+  {
+    title: "17 temas independientes",
+    desc: "Cada diseño cuenta con modo oscuro y modo claro completos, pensados para una lectura cómoda de día y de noche.",
+    badge: "Personalización",
+  },
+  {
+    title: "Navegación táctica con sincronización",
+    desc: "Mapa completo con búsqueda real, puntos de interés, guía por carriles, zonas sin conexión y sincronización desde Waze o Google Maps.",
+    badge: "Navegación",
+  },
+  {
+    title: "Mi Celular personalizable",
+    desc: "Recibe notificaciones con lectura por voz, respuestas rápidas y controles configurables en cuadrícula de 2×3 o 2×4.",
+    badge: "Conectividad",
+  },
+  {
+    title: "Garaje y perfil calibrable",
+    desc: "Configura el vehículo, escala del velocímetro en km/h o mph, odómetro, viaje y rendimiento de combustible.",
+    badge: "Vehículo",
+  },
+  {
+    title: "Modo Racing y telemetría",
+    desc: "Mide 0–100 km/h, 1/4 de milla, velocidad máxima e historial por vehículo en entorno cerrado.",
+    badge: "Deportivo",
+  },
+  {
+    title: "Video interno y USB automático",
+    desc: "Detecta todos tus videos en memoria interna y unidades USB sin exigir carpetas fijas, separando cada origen.",
+    badge: "Multimedia",
+  },
+];
+
+export const AIR_FEATURES: FeatureItem[] = [
+  {
+    title: "Centro de control remoto",
+    desc: "Ajusta audio, fuentes, brillo, temas y accesos directos de tu radio Android desde el teléfono.",
+  },
+  {
+    title: "Notificaciones y respuestas seguras",
+    desc: "Envía avisos al tablero, activa lectura inteligente por voz y responde con un toque mientras conduces.",
+  },
+  {
+    title: "Estado y seguridad del vehículo",
+    desc: "Consulta ubicación de estacionamiento, alertas de mantenimiento, modo valet y resumen de viajes.",
+  },
+  {
+    title: "Respeto total a Android",
+    desc: "Compatible con versiones actuales de Android utilizando únicamente permisos estándar y paneles oficiales del sistema.",
+  },
 ];
 
 export const FAQ_ITEMS = [
   {
-    q: "¿Por qué Kazevel OS ahora pesa solo ~4–5 MB?",
-    a: "Sacamos el motor pesado de voz neural del APK base para que se instale en segundos en cualquier radio, tablet o celular. De fábrica usa la voz del sistema y la voz neural queda como opción descargable.",
+    q: "¿Funciona en cualquier pantalla de vehículo, tablet o celular?",
+    a: "Sí. Kazevel OS se adapta automáticamente a pantallas panorámicas de radio, tablets y teléfonos en orientación horizontal o adaptable desde Ajustes.",
   },
   {
-    q: "¿Cuál es la diferencia entre Kazevel Free y Kazevel Pro?",
-    a: "Free incluye el launcher completo con 4 temas base, todos los modelos de Garaje Ecuador, 8 colores de pintura real, luces dinámicas y controles esenciales. Pro desbloquea los 6 temas premium (como Sound Stage Pro 3D y Highway Motion con tu auto real), los 6 velocímetros, variantes automáticas por fecha, Valet y Car Audio remoto.",
+    q: "¿Los temas incluyen modo oscuro y modo claro?",
+    a: "Sí. Los 17 temas independientes cambian entre modo oscuro y modo claro de forma automática según la hora o las luces, o de forma manual.",
   },
   {
-    q: "¿El auto que aparece en pantalla es descargable?",
-    a: "Sí. Ya no incluimos un auto fijo personal. De fábrica viene el Kazevel Concept neutro, y desde Garaje Ecuador puedes bajar modelos ligeros (~35 KB) como Sail, Picanto, Corsa o Hilux, o subir la foto de tu propio auto.",
+    q: "¿Cómo funciona la sincronización con Waze y Google Maps?",
+    a: "Al activar el permiso de notificaciones, Kazevel OS detecta tu navegación activa y muestra la ruta en el mapa integrado y en todos los minimapas.",
   },
   {
-    q: "¿Es obligatorio usar la función de alarma en el celular?",
-    a: "No. La alarma Bluetooth es completamente opcional y viene desactivada de fábrica.",
+    q: "¿Debo guardar mis videos en una carpeta específica?",
+    a: "No. El reproductor busca automáticamente tus videos en toda la memoria interna y en las memorias USB conectadas, organizándolos por origen.",
   },
   {
-    q: "¿Cómo activo Kazevel Pro?",
-    a: "Desde el Centro de Control → botón FREE / Activar Kazevel Pro ingresas tu código de activación, o nos escribes directo por WhatsApp para obtener tu licencia.",
+    q: "¿Kazevel Air funciona en Android recientes?",
+    a: "Sí. Las utilidades compatibles operan directamente y los ajustes restringidos por Android abren el panel oficial del teléfono de forma segura.",
   },
+];
+
+export const ECUADOR_GARAGE: GarageCar[] = [
+  { id: "chevrolet_corsa", name: "Corsa", brand: "Chevrolet", category: "Hatch", image: "/garage/cars/chevrolet_corsa.webp" },
+  { id: "chevrolet_aveo", name: "Aveo", brand: "Chevrolet", category: "Sedán", image: "/garage/cars/chevrolet_aveo.webp" },
+  { id: "chevrolet_sail", name: "Sail", brand: "Chevrolet", category: "Sedán", image: "/garage/cars/chevrolet_sail.webp" },
+  { id: "chevrolet_spark_gt", name: "Spark GT", brand: "Chevrolet", category: "Hatch", image: "/garage/cars/chevrolet_spark_gt.webp" },
+  { id: "chevrolet_dmax", name: "D-Max", brand: "Chevrolet", category: "4×4", image: "/garage/cars/chevrolet_dmax.webp" },
+  { id: "honda_civic", name: "Civic", brand: "Honda", category: "Tuning", image: "/garage/cars/honda_civic.webp" },
+  { id: "hyundai_grand_i10", name: "Grand i10", brand: "Hyundai", category: "Hatch", image: "/garage/cars/hyundai_grand_i10.webp" },
+  { id: "hyundai_tucson", name: "Tucson", brand: "Hyundai", category: "SUV", image: "/garage/cars/hyundai_tucson.webp" },
+  { id: "kia_picanto", name: "Picanto", brand: "Kia", category: "Hatch", image: "/garage/cars/kia_picanto.webp" },
+  { id: "kia_rio", name: "Rio", brand: "Kia", category: "Sedán", image: "/garage/cars/kia_rio.webp" },
+  { id: "kia_sportage", name: "Sportage", brand: "Kia", category: "SUV", image: "/garage/cars/kia_sportage.webp" },
+  { id: "suzuki_grand_vitara", name: "Grand Vitara", brand: "Suzuki", category: "SUV", image: "/garage/cars/suzuki_grand_vitara.webp" },
+  { id: "suzuki_swift", name: "Swift", brand: "Suzuki", category: "Hatch", image: "/garage/cars/suzuki_swift.webp" },
+  { id: "toyota_hilux", name: "Hilux", brand: "Toyota", category: "4×4", image: "/garage/cars/toyota_hilux.webp" },
+];
+
+export const SERVICE_PLANS: ServicePlan[] = [
+  {
+    id: "free",
+    name: "Kazevel Gratis",
+    priceLabel: "$0",
+    billing: "Para siempre",
+    description: "Todo lo esencial para transformar tu pantalla automotriz sin costo.",
+    features: [
+      "Temas principales con modo oscuro y claro",
+      "Mapa nativo con navegación y puntos de interés",
+      "Reproductor musical y video interno/USB automático",
+      "Conexión directa con Kazevel Air",
+      "Catálogo de vehículos en Garaje",
+    ],
+    ctaLabel: "Descargar gratis",
+    ctaHref: "/descargas",
+  },
+  {
+    id: "pro",
+    name: "Kazevel Pro",
+    badge: "Recomendado",
+    priceLabel: "Consultar",
+    billing: "Licencia única o anual",
+    description: "Experiencia completa para entusiastas del audio, el rendimiento y la personalización.",
+    features: [
+      "Todos los 17 temas independientes",
+      "Sincronización completa desde Waze y Google Maps",
+      "Modo Racing avanzado con historial por vehículo",
+      "Packs visuales de temporada y personalización ampliada",
+      "Soporte prioritario de GreSoft Automotive",
+    ],
+    highlighted: true,
+    ctaLabel: "Solicitar licencia",
+    ctaHref: "/soporte",
+  },
+];
+
+export const PLAN_COMPARISON = [
+  { feature: "Temas con modo oscuro y claro", free: "Principales", pro: "17 completos" },
+  { feature: "Mapa nativo con búsqueda y rutas", free: "Incluido", pro: "Incluido" },
+  { feature: "Video en memoria interna y USB", free: "Automático", pro: "Automático" },
+  { feature: "Centro de control Mi Celular", free: "Incluido", pro: "Personalizable completo" },
+  { feature: "Modo Racing y telemetría", free: "Básico", pro: "Historial por vehículo" },
+  { feature: "Garaje y escala de velocímetro", free: "Incluido", pro: "Incluido" },
+  { feature: "Ediciones de temporada", free: "—", pro: "Incluidas" },
 ];
