@@ -110,8 +110,8 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.developer}. Todos los derechos reservados.
           </p>
-          <p className="font-mono">
-            Kazevel OS · Carmesí #FF2A54 &nbsp;|&nbsp; Kazevel Air · Cian #00E5FF
+          <p className="text-slate-500">
+            Kazevel OS &amp; Kazevel Air · GreSoft Automotive
           </p>
         </div>
       </div>

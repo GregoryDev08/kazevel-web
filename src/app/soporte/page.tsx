@@ -32,7 +32,7 @@ export default function SoportePage() {
           Centro de soporte oficial
         </span>
         <h1 className="text-4xl sm:text-5xl font-extrabold text-white">
-          Estamos para <span className="text-[#FF6B8A]">ayudarte.</span>
+          Estamos para <span className="text-[#38BDF8]">ayudarte.</span>
         </h1>
         <p className="mt-4 text-slate-400">
           ¿Dudas con la instalación, compatibilidad o personalización de tu vehículo?
@@ -68,7 +68,7 @@ export default function SoportePage() {
           </a>
 
           <div className="rounded-3xl glass-surface p-6 border-white/10">
-            <div className="flex items-center gap-3 text-[#FF6B8A] font-bold mb-2">
+            <div className="flex items-center gap-3 text-[#38BDF8] font-bold mb-2">
               <MapPin className="w-5 h-5" /> Desarrollador
             </div>
             <div className="text-base font-bold text-white">{SITE_CONFIG.developer}</div>
